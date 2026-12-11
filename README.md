@@ -119,8 +119,9 @@ does not use it links none of it.
 
 * **The licence is GPL-3.0-or-later.** A port that links it has to be released
   under the GPL, with its source.
-* **It needs the player's own `Lossless.dll`**, from Lossless Scaling on Steam.
-  Never ship that file, or the shaders made from it, with a port.
+* **It needs the player's own `Lossless.dll`**, from Lossless Scaling on Steam,
+  in `sdmc:/config/lsfg/`. One copy there works for every app that looks in that
+  folder. Never ship that file, or the shaders made from it, with a port.
 * The first time, its shaders take a few minutes to prepare on the console.
 
 ---

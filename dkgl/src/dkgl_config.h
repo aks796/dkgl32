@@ -92,6 +92,9 @@ void *dkgl_get_proc(const char *name);
 #define DKGL_FRAMEGEN_ON 2   /* always, with the largest multiplier that fits
                                 (at least 2x: a faster app is held to 60 / 2) */
 
+/* Where players put Lossless.dll once for every app that uses it. Always
+ * looked in, after the port's own dll_paths. */
+#define DKGL_FRAMEGEN_SHARED_DLL "sdmc:/config/lsfg/Lossless.dll"
 #define DKGL_FRAMEGEN_MAX_DLL_PATHS 4
 
 typedef struct DkglFramegenSettings {
@@ -104,15 +107,16 @@ typedef struct DkglFramegenSettings {
                          most this many lines: frames scaled down into it and
                          the generated ones scaled back up (720 for a 1080p
                          window: under half the pixels to work on) */
-  /* Lossless.dll candidates, the first that exists is used; NULL entries
-   * are skipped. The strings are copied. */
+  /* other places to look for Lossless.dll before DKGL_FRAMEGEN_SHARED_DLL:
+   * the first that exists is used, NULL entries are skipped (a new port
+   * needs none). The strings are copied. */
   const char *dll_paths[DKGL_FRAMEGEN_MAX_DLL_PATHS];
   /* writable folder for the prepared shaders (copied); NULL: "lsfg_cache"
    * in dkgl's folder (dkgl_set_dir) */
   const char *cache_dir;
 } DkglFramegenSettings;
 
-/* The defaults above (mode OFF, no DLL). */
+/* The defaults above (mode OFF, Lossless.dll in the shared folder). */
 void dkgl_framegen_defaults(DkglFramegenSettings *settings);
 /* Puts frame generation into eglSwapBuffers (until then, and while the mode
  * is OFF, eglSwapBuffers presents as it does without libdkgl_lsfg.a).

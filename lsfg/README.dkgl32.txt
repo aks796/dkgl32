@@ -34,5 +34,6 @@ patches): change either and the shaders are prepared again.
 Lossless.dll
 ------------
 The shaders are read at run time from the user's own Lossless.dll (Lossless Scaling, bought on
-Steam), at the paths the port passes in. No part of Lossless Scaling is included here, and the DLL
+Steam): at the paths the port passes in, then at sdmc:/config/lsfg/Lossless.dll, the folder every app
+can share (DKGL_FRAMEGEN_SHARED_DLL). No part of Lossless Scaling is included here, and the DLL
 must never be put into this folder, prefix/, a port's package or any repository.

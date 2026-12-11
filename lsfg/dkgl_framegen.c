@@ -329,7 +329,7 @@ static void reap(bool wait) {
     if (!open)
       fg.cache_state = CACHE_UNKNOWN;
     if (!open && !fg.dll[0])
-      set_failed("Lossless.dll not found (%s)", fg.cfg.dll[0][0] ? fg.cfg.dll[0] : "no path set");
+      set_failed("Lossless.dll not found (%s)", DKGL_FRAMEGEN_SHARED_DLL);
     else
       set_failed("%s", error);
     return;
@@ -371,10 +371,12 @@ static void start_jobs(void) {
 
 static void resolve_dll(const FgConfig *c, char *out, size_t size) {
   out[0] = '\0';
-  for (int i = 0; i < DKGL_FRAMEGEN_MAX_DLL_PATHS; i++) {
+  /* the port's own places, then the folder every app shares */
+  for (int i = 0; i <= DKGL_FRAMEGEN_MAX_DLL_PATHS; i++) {
+    const char *path = i < DKGL_FRAMEGEN_MAX_DLL_PATHS ? c->dll[i] : DKGL_FRAMEGEN_SHARED_DLL;
     struct stat st;
-    if (c->dll[i][0] && stat(c->dll[i], &st) == 0 && S_ISREG(st.st_mode)) {
-      snprintf(out, size, "%s", c->dll[i]);
+    if (path[0] && stat(path, &st) == 0 && S_ISREG(st.st_mode)) {
+      snprintf(out, size, "%s", path);
       return;
     }
   }
