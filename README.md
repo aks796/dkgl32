@@ -2,6 +2,10 @@
 
 **OpenGL ES on deko3d for 32-bit (AArch32) Nintendo Switch programs**
 
+> **Experimental.** This is an early version. Only a few games have been tried
+> with it, and things may change between versions. Mesa
+> ([mesa32](https://github.com/aks796/mesa32)) is still the safe choice.
+
 dkgl is OpenGL ES 3.x and EGL 1.4 written on top of deko3d. It exports the
 standard `gl*` and `egl*` functions, so a game that draws through Mesa can draw
 through deko3d instead. Shaders are compiled on the console by uam, deko3d's
@@ -9,9 +13,8 @@ GLSL compiler.
 
 This is the 32-bit build, for ports made with
 [android32](https://github.com/aks796/android32) and
-[libnx32](https://github.com/aks796/libnx32). It is the second renderer next to
-[mesa32](https://github.com/aks796/mesa32), not a replacement: try both with
-your game.
+[libnx32](https://github.com/aks796/libnx32). It can be faster than Mesa, but
+that depends on the game: try both with yours.
 
 ---
 
@@ -29,8 +32,8 @@ Static libraries for AArch32 (softfp), with headers:
 
 ## Status
 
-* 32-bit: a test build of Asphalt 8: Retry runs on hardware with it. The public
-  release still uses Mesa.
+* 32-bit: a test build of Asphalt 8: Retry ran on hardware with an earlier
+  version. Its public release still uses Mesa.
 * 64-bit ports on Unreal Engine 4.27, Godot 4.4 and Unity 2022 run on hardware
   with the same code.
 * Frame generation has only been confirmed on hardware in Spectra so far, not
@@ -45,6 +48,9 @@ Test on hardware. Emulators accept GPU state that the console rejects.
 * Docker
 * The AArch32 toolchain image `ghcr.io/vita2hos/devcontainer/vita2hos`
 * [libnx32](https://github.com/aks796/libnx32), built, or its release
+
+Docker is only needed to build it yourself: the prebuilt libraries are in the
+[releases](https://github.com/aks796/dkgl32/releases).
 
 ---
 
@@ -70,12 +76,15 @@ The libraries go into `prefix/` (`include/` and `lib/`), and build files into
 
 ## Using it
 
-**In an android32 port:** link `prefix/` into the port as `dkgl32`, and set the
-renderer in its `Makefile`:
+**In an android32 port** (v2.0.0 or newer): unzip the release into the port's
+folder, which gives it a `dkgl32/` folder. If you built it yourself, link
+`prefix/` there instead:
 
 ```bash
 ln -s ../dkgl32/prefix dkgl32
 ```
+
+Then set the renderer in the port's `Makefile`:
 
 ```make
 PORT_GL := dkgl
