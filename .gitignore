@@ -1,0 +1,4 @@
+/build32/
+/prefix/
+*.log
+.DS_Store
